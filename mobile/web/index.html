@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="CineTrack — Movie & Entertainment Management">
+  <meta name="theme-color" content="#09090B">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="CineTrack">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>CineTrack</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #09090B;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    #cinetrack-boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #09090B;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    #cinetrack-boot-loader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ct-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      animation: ctIn 0.55s ease forwards;
+    }
+
+    .ct-wordmark {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: #FFFFFF;
+      animation: ctIn 0.65s ease forwards;
+    }
+
+    .ct-bar-track {
+      margin-top: 26px;
+      width: 140px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ct-bar-beam {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: #FFFFFF;
+      animation: ctSweep 1.15s ease-in-out infinite;
+    }
+
+    @keyframes ctIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ctSweep {
+      0%   { left: -45%; }
+      100% { left: 105%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cinetrack-boot-loader">
+    <img class="ct-logo" src="favicon.png" alt="CineTrack" />
+    <div class="ct-wordmark">CINETRACK</div>
+    <div class="ct-bar-track">
+      <div class="ct-bar-beam"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('cinetrack-boot-loader');
+      if (loader) {
+        loader.classList.add('fade-out');
+        setTimeout(function () { loader.remove(); }, 360);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
